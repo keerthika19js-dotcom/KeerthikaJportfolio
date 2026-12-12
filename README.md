@@ -14,8 +14,8 @@ Create a production build with `npm run build` and run the test suite with
 
 ## Resume
 
-Place the supplied resume PDF at `public/Keerthika_J_Resume.pdf`. The
-“Download Resume” links use that path.
+The resume is stored at `public/Keerthika_J_Resume.pdf`; the “Download Resume”
+links use that file.
 
 ## Portfolio content
 
@@ -27,3 +27,11 @@ Achievements page.
 
 Page components are in `src/components/`; the original template styling is in
 `src/style.css`.
+
+## GitHub Pages deployment
+
+The GitHub Actions workflow builds and deploys the app when changes are pushed
+to `main`. In the repository settings, open **Settings → Pages** and set
+**Build and deployment → Source** to **GitHub Actions**. The production build
+uses the `/KeerthikaJportfolio/` base path and includes a fallback for page
+refreshes on the separate routes.

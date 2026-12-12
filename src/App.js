@@ -22,7 +22,9 @@ import "./App.css";
 
 function App() {
   return (
-    <Router>
+    <Router
+      basename={process.env.NODE_ENV === "production" ? process.env.PUBLIC_URL : "/"}
+    >
       <div className="App">
         <Navbar />
         <Routes>
