@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import BootstrapNavbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 const navigation = [
@@ -19,6 +19,7 @@ const navigation = [
 function Navbar() {
   const [expanded, setExpanded] = useState(false);
   const [sticky, setSticky] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setSticky(window.scrollY >= 20);
@@ -47,7 +48,14 @@ function Navbar() {
         <BootstrapNavbar.Collapse id="portfolio-navbar">
           <Nav className="ms-auto">
             {navigation.map(([label, path]) => (
-              <Nav.Link as={Link} to={path} key={path} onClick={closeMenu}>
+              <Nav.Link
+                as={Link}
+                to={path}
+                key={path}
+                active={pathname === path}
+                aria-current={pathname === path ? "page" : undefined}
+                onClick={closeMenu}
+              >
                 {label}
               </Nav.Link>
             ))}

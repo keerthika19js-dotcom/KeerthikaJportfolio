@@ -170,6 +170,11 @@ button:focus {
   padding-left: 1rem !important;
 }
 
+.navbar-nav .nav-link.active {
+  color: var(--imp-text-color) !important;
+  font-weight: 700 !important;
+}
+
 .nav-link {
   padding: 0.8rem 1rem !important;
 }
